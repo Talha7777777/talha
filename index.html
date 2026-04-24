@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffebee;
+            overflow: hidden;
+        }
+        h1, h3 {
+            margin: 10px 0;
+            color: #e91e63;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        .gift {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+        }
+        .gift.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #e91e63;
+            opacity: 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>I LOVE YOU</h1>
+    <h3>DO YOU LOVE ME?</h3>
+    <div class="buttons">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const body = document.querySelector('body');
+
+        // Create gift popup
+        const gift = document.createElement('div');
+        gift.className = 'gift';
+        gift.innerHTML = '<h2>Thank You! 🎁</h2><p>You just made me very happy!</p>';
+        body.appendChild(gift);
+
+        // Make "NO" dodge on both mouse and touch
+        ['mouseover', 'touchstart'].forEach(event => {
+            noBtn.addEventListener(event, (e) => {
+                e.preventDefault(); // avoid accidental taps on mobile
+                const maxX = window.innerWidth - noBtn.offsetWidth;
+                const maxY = window.innerHeight - noBtn.offsetHeight;
+                const x = Math.floor(Math.random() * maxX);
+                const y = Math.floor(Math.random() * maxY);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            });
+        });
+
+        // "YES" button click: show gift and hearts
+        yesBtn.addEventListener('click', () => {
+            // Show gift
+            gift.classList.add('show');
+
+            // Create floating hearts
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                const left = Math.random() * window.innerWidth;
+                const delay = Math.random() * 3;
+                heart.style.left = left + 'px';
+                heart.style.bottom = '-24px';
+                heart.style.animationDelay = delay + 's';
+                body.appendChild(heart);
+            }
+
+            // Disable / hide buttons
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
